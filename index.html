@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0f1020" />
+<title>Loja — Seu Estilo & Guarda-Roupa</title>
+<style>
+:root {
+--bg: #0f1020;
+--surface: #181a30;
+--surface-2: #222542;
+--border: rgba(255, 255, 255, 0.09);
+--text: #f7f8ff;
+--muted: #a4a9c8;
+--primary: #7c5cff;
+--primary-2: #a855f7;
+--accent: #00e5a8;
+--warn: #ffb020;
+--danger: #ff4d6d;
+--info: #38bdf8;
+--radius: 18px;
+}
+
+```
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #231942 0%, var(--bg) 52%);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 92px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(15, 16, 32, 0.85);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 19px;
+  color: #0b0c18;
+  box-shadow: 0 6px 20px rgba(124, 92, 255, 0.35);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.view {
+  display: none;
+  animation: fadeIn 0.18s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-card {
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.25), rgba(0, 229, 168, 0.14));
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.hero-card h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.hero-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.tool-card:active {
+  transform: scale(0.985);
+}
+
+.tool-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.tool-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.tool-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 18px;
+}
+
+.stat-box span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 11px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+.btn-accent { background: var(--accent); color: #071318; }
+.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+
+.banner-today {
+  background: rgba(255, 176, 32, 0.12);
+  border: 1px solid rgba(255, 176, 32, 0.35);
+  border-radius: 16px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.banner-today strong { color: var(--warn); }
+
+.clothes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 30px;
+}
+
+.item-body {
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.item-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0;
+}
+
+.item-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.st-disponivel { background: rgba(0, 229, 168, 0.15); color: var(--accent); }
+.st-lavagem { background: rgba(255, 176, 32, 0.16); color: var(--warn); }
+.st-rasgada { background: rgba(255, 77, 109, 0.16); color: var(--danger); }
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.combo-card, .shop-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 11px;
+}
+
+.combo-card h4, .shop-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.combo-card p, .shop-card p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.chat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 360px;
+  max-height: 56vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.msg {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.msg.ju {
+  background: var(--surface-2);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  align-self: flex-start;
+}
+
+.msg.user {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  align-self: flex-end;
+}
+
+.quick-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.chip {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 13px;
+  padding: 11px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 16, 32, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: var(--accent);
+}
+
+.nav-item span.ico {
+  font-size: 19px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 15, 0.78);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 12px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.modal h3 { margin: 0 0 4px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+```
+
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="brand-badge">L</div>
+<div>
+<h1 id="headerTitle">Loja</h1>
+<p id="headerSub">Central inteligente de estilo e closet</p>
+</div>
+</div>
+<button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Nova Peça</button>
+</header>
+
+<main class="container">
+<!-- TELA INICIAL: LOJA -->
+<section id="view-home" class="view active">
+<div class="hero-card">
+<h2>Bem-vindo à Loja ✨</h2>
+<p>Seu hub rápido e leve: organize o <strong>Meu Guarda-Roupa</strong>, descubra <strong>o que comprar para combinar</strong> e peça opinião para a <strong>Ju</strong>.</p>
+</div>
+
+```
+  <div class="tools-grid">
+    <div class="tool-card" onclick="switchView('wardrobe')">
+      <div class="tool-left">
+        <div class="tool-icon" style="background: rgba(124,92,255,0.2);">👕</div>
+        <div>
+          <h3>Meu Guarda-Roupa</h3>
+          <p>Peças disponíveis, na lavagem, rasgadas e combinações automáticas.</p>
+        </div>
+      </div>
+      <span class="pill" id="homeWardrobeCount">0 peças</span>
+    </div>
+
+    <div class="tool-card" onclick="switchView('shop')">
+      <div class="tool-left">
+        <div class="tool-icon" style="background: rgba(0,229,168,0.18);">🛍️</div>
+        <div>
+          <h3>Ideias para Comprar</h3>
+          <p>Peças que faltam no seu closet e combinam com o que você já tem.</p>
+        </div>
+      </div>
+      <span class="pill" style="color: var(--info);">Sugestões IA</span>
+    </div>
+
+    <div class="tool-card" onclick="switchView('ju')">
+      <div class="tool-left">
+        <div class="tool-icon" style="background: rgba(255,77,109,0.18);">💬</div>
+        <div>
+          <h3>Falar com a Ju</h3>
+          <p>Opinião de looks, ajuda com lavagem/rasgadas e espaço de desabafo.</p>
+        </div>
+      </div>
+      <span class="pill" style="color: var(--warn);">Online</span>
+    </div>
+  </div>
+
+  <div id="homeTodaySummary" class="banner-today"></div>
+</section>
+
+<!-- FERRAMENTA 1: MEU GUARDA-ROUPA -->
+<section id="view-wardrobe" class="view">
+  <div class="stats-row">
+    <div class="stat-box"><strong id="stTotal">0</strong><span>Total</span></div>
+    <div class="stat-box"><strong id="stDisp" style="color:var(--accent)">0</strong><span>Prontas</span></div>
+    <div class="stat-box"><strong id="stLav" style="color:var(--warn)">0</strong><span>Lavagem</span></div>
+    <div class="stat-box"><strong id="stRasg" style="color:var(--danger)">0</strong><span>Rasgadas</span></div>
+  </div>
+
+  <div id="washAlertBox" class="banner-today" style="display:none;"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="disponivel" onclick="setWardrobeTab('disponivel', this)">Prontas hoje</button>
+    <button class="tab-btn" data-tab="lavagem" onclick="setWardrobeTab('lavagem', this)">Na lavagem</button>
+    <button class="tab-btn" data-tab="rasgada" onclick="setWardrobeTab('rasgada', this)">Rasgadas</button>
+    <button class="tab-btn" data-tab="combinacoes" onclick="setWardrobeTab('combinacoes', this)">Combinações</button>
+    <button class="tab-btn" data-tab="todas" onclick="setWardrobeTab('todas', this)">Todas</button>
+  </div>
+
+  <div id="wardrobeListArea"></div>
+</section>
+
+<!-- FERRAMENTA 2: IDEIAS DE COMPRAS -->
+<section id="view-shop" class="view">
+  <div class="hero-card" style="margin-bottom: 14px;">
+    <h2>O que vale comprar para combinar 🛍️</h2>
+    <p>A Loja cruza as cores e categorias do seu <strong>Meu Guarda-Roupa</strong> (e o que está rasgado ou lavando) para sugerir compras certeiras.</p>
+  </div>
+  <div style="display:flex; gap:8px; margin-bottom:14px;">
+    <input id="customNeedInput" placeholder="Ex.: tênis versátil, camisa leve, calça preta..." />
+    <button class="btn btn-accent" onclick="generateShoppingIdeas(true)">Buscar</button>
+  </div>
+  <div id="shoppingIdeasList"></div>
+</section>
+
+<!-- FERRAMENTA 3: JU (IA) -->
+<section id="view-ju" class="view">
+  <div class="chat-box" id="juChatBox"></div>
+  <div class="quick-chips">
+    <button class="chip" onclick="askJuQuick('O que eu posso usar hoje?')">👕 O que usar hoje?</button>
+    <button class="chip" onclick="askJuQuick('Monta uma combinação pra mim')">✨ Montar look</button>
+    <button class="chip" onclick="askJuQuick('Tenho roupa na lavagem e rasgada')">🧺 Lavagem e rasgadas</button>
+    <button class="chip" onclick="askJuQuick('O que devo comprar para combinar?')">🛍️ Ideia de compra</button>
+    <button class="chip" onclick="askJuQuick('Quero desabafar um pouco')">💭 Desabafar</button>
+  </div>
+  <div class="chat-input-row">
+    <input id="juInput" placeholder="Fale com a Ju sobre roupas, compras ou desabafe..." onkeydown="if(event.key==='Enter') sendJuMessage()" />
+    <button class="btn btn-primary" onclick="sendJuMessage()">Enviar</button>
+  </div>
+</section>
+```
+
+</main>
+
+<!-- NAVEGAÇÃO INFERIOR -->
+<nav class="bottom-nav">
+<button class="nav-item active" id="nav-home" onclick="switchView('home')"><span class="ico">🏬</span>Loja</button>
+<button class="nav-item" id="nav-wardrobe" onclick="switchView('wardrobe')"><span class="ico">👕</span>Guarda-Roupa</button>
+<button class="nav-item" id="nav-shop" onclick="switchView('shop')"><span class="ico">🛍️</span>Comprar</button>
+<button class="nav-item" id="nav-ju" onclick="switchView('ju')"><span class="ico">💬</span>Ju IA</button>
+</nav>
+
+<!-- MODAL NOVA PEÇA -->
+<div class="modal-backdrop" id="addModal">
+<div class="modal">
+<h3>Adicionar peça ao Guarda-Roupa</h3>
+<input id="itemName" placeholder="Nome da peça (ex.: Camiseta Preta Básica)" />
+<div class="row-2">
+<select id="itemCat">
+<option value="Parte de cima">Parte de cima</option>
+<option value="Parte de baixo">Parte de baixo</option>
+<option value="Calçado">Calçado</option>
+<option value="Terceira peça">Terceira peça / Jaqueta</option>
+<option value="Esporte / Treino">Esporte / Treino</option>
+</select>
+<input id="itemColor" placeholder="Cor (ex.: Preto, Branco, Azul)" />
+</div>
+<div class="row-2">
+<select id="itemStatus">
+<option value="disponivel">Pronta para usar</option>
+<option value="lavagem">Na lavagem</option>
+<option value="rasgada">Rasgada / Defeito</option>
+</select>
+<input id="itemPhoto" type="file" accept="image/*" />
+</div>
+<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+<button class="btn btn-ghost" onclick="closeAddModal()">Cancelar</button>
+<button class="btn btn-primary" onclick="saveNewItem()">Salvar peça</button>
+</div>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY = "loja_guarda_roupa_v2";
+const COMBOS_KEY = "loja_combos_v2";
+const CHAT_KEY = "loja_ju_chat_v2";
+
+```
+let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+if (!items) {
+  items = [
+    { id: 1, name: "Camiseta Branca Leve", category: "Parte de cima", color: "Branco", status: "disponivel", img: "" },
+    { id: 2, name: "Bermuda Jeans Escura", category: "Parte de baixo", color: "Azul Escuro", status: "disponivel", img: "" },
+    { id: 3, name: "Tênis Casual Preto", category: "Calçado", color: "Preto", status: "disponivel", img: "" },
+    { id: 4, name: "Camisa Polo Azul", category: "Parte de cima", color: "Azul", status: "lavagem", img: "" },
+    { id: 5, name: "Short de Treino Cinza", category: "Esporte / Treino", color: "Cinza", status: "rasgada", img: "" }
+  ];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+let savedCombos = JSON.parse(localStorage.getItem(COMBOS_KEY) || "[]");
+let juMessages = JSON.parse(localStorage.getItem(CHAT_KEY) || "null") || [
+  { sender: "ju", text: "Oi! Eu sou a Ju ✨ Tô conectada no seu Meu Guarda-Roupa e na Loja. Posso montar look com o que tá limpo, te ajudar com peças na lavagem ou rasgadas, sugerir compras que combinam e ouvir qualquer desabafo seu." }
+];
+
+let currentWardrobeTab = "disponivel";
+
+function persistAll() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  localStorage.setItem(COMBOS_KEY, JSON.stringify(savedCombos));
+  localStorage.setItem(CHAT_KEY, JSON.stringify(juMessages.slice(-40)));
+}
+
+function switchView(viewName) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + viewName).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.getElementById("nav-" + viewName).classList.add("active");
+
+  const titles = {
+    home: ["Loja", "Central inteligente de estilo e closet"],
+    wardrobe: ["Meu Guarda-Roupa", "Ferramenta de triagem e looks"],
+    shop: ["Ideias para Comprar", "Sugestões que combinam com você"],
+    ju: ["Ju — Assistente IA", "Estilo, compras e conversa leve"]
+  };
+  document.getElementById("headerTitle").textContent = titles[viewName][0];
+  document.getElementById("headerSub").textContent = titles[viewName][1];
+
+  if (viewName === "home") renderHome();
+  if (viewName === "wardrobe") renderWardrobe();
+  if (viewName === "shop") generateShoppingIdeas(false);
+  if (viewName === "ju") renderJuChat();
+}
+
+function getAvailableItems() {
+  return items.filter(i => i.status === "disponivel");
+}
+
+function buildAutoCombo() {
+  const avail = getAvailableItems();
+  const tops = avail.filter(i => i.category === "Parte de cima" || i.category === "Esporte / Treino");
+  const bottoms = avail.filter(i => i.category === "Parte de baixo" || i.category === "Esporte / Treino");
+  const shoes = avail.filter(i => i.category === "Calçado");
+
+  if (!tops.length || !bottoms.length) {
+    return null;
+  }
+
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const top = pick(tops);
+  const bottomPool = bottoms.filter(b => b.id !== top.id);
+  const bottom = bottomPool.length ? pick(bottomPool) : bottoms[0];
+  const shoe = shoes.length ? pick(shoes) : null;
+
+  const chosen = [top, bottom, shoe].filter(Boolean);
+  return {
+    id: Date.now(),
+    title: "Look sugerido automaticamente",
+    pieces: chosen.map(p => `${p.name} (${p.color})`),
+    note: `Combina ${top.color.toLowerCase()} com ${bottom.color.toLowerCase()} usando só peças prontas hoje.`
+  };
+}
+
+function renderHome() {
+  document.getElementById("homeWardrobeCount").textContent = `${items.length} peças`;
+  const lav = items.filter(i => i.status === "lavagem");
+  const combo = buildAutoCombo();
+  const box = document.getElementById("homeTodaySummary");
+
+  let html = `<strong>Resumo de hoje:</strong> `;
+  if (lav.length) {
+    html += `Você tem <strong>${lav.length}</strong> peça(s) na lavagem (${lav.map(x => x.name).join(", ")}). `;
+  } else {
+    html += `Nenhuma peça travada na lavagem hoje. `;
+  }
+  if (combo) {
+    html += `Sugestão pronta para vestir agora: <strong>${combo.pieces.join(" + ")}</strong>.`;
+  } else {
+    html += `Cadastre pelo menos uma parte de cima e uma de baixo disponíveis para montar looks.`;
+  }
+  box.innerHTML = html;
+}
+
+function setWardrobeTab(tab, el) {
+  currentWardrobeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderWardrobe();
+}
+
+function updateStatus(id, newStatus) {
+  items = items.map(i => i.id === id ? { ...i, status: newStatus } : i);
+  persistAll();
+  renderWardrobe();
+}
+
+function deleteItem(id) {
+  items = items.filter(i => i.id !== id);
+  persistAll();
+  renderWardrobe();
+}
+
+function renderWardrobe() {
+  const disp = items.filter(i => i.status === "disponivel");
+  const lav = items.filter(i => i.status === "lavagem");
+  const rasg = items.filter(i => i.status === "rasgada");
+
+  document.getElementById("stTotal").textContent = items.length;
+  document.getElementById("stDisp").textContent = disp.length;
+  document.getElementById("stLav").textContent = lav.length;
+  document.getElementById("stRasg").textContent = rasg.length;
+
+  const alertBox = document.getElementById("washAlertBox");
+  if (lav.length > 0) {
+    const auto = buildAutoCombo();
+    alertBox.style.display = "block";
+    alertBox.innerHTML = `<strong>🧺 Na lavagem (${lav.length}):</strong> ${lav.map(i => i.name).join(", ")} não dá para usar hoje.` +
+      (auto ? `<br><strong>👉 O que usar hoje:</strong> ${auto.pieces.join(" + ")}.` : "");
+  } else {
+    alertBox.style.display = "none";
+  }
+
+  const area = document.getElementById("wardrobeListArea");
+
+  if (currentWardrobeTab === "combinacoes") {
+    const auto = buildAutoCombo();
+    let html = `
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="createAndSaveAutoCombo()">✨ Gerar combinação automática</button>
+        <button class="btn btn-ghost" onclick="openManualComboPrompt()">+ Montar manual</button>
+      </div>
+    `;
+    if (auto) {
+      html += `
+        <div class="combo-card" style="border-color: rgba(0,229,168,0.4);">
+          <h4>Sugestão rápida de agora</h4>
+          <p>${auto.pieces.join(" • ")}<br><small>${auto.note}</small></p>
+          <button class="btn btn-accent btn-sm" onclick='saveComboObject(${JSON.stringify(auto).replace(/'/g, "&apos;")})'>Salvar esse look</button>
+        </div>
+      `;
+    }
+    if (!savedCombos.length) {
+      html += `<p style="color:var(--muted); font-size:13px;">Nenhuma combinação salva ainda. Toque em <strong>Gerar combinação automática</strong> acima.</p>`;
+    } else {
+      savedCombos.forEach(c => {
+        html += `
+          <div class="combo-card">
+            <h4>${c.title}</h4>
+            <p>${c.pieces.join(" • ")}</p>
+            <button class="btn btn-ghost btn-sm" onclick="removeCombo(${c.id})">Remover</button>
+          </div>
+        `;
+      });
+    }
+    area.innerHTML = html;
+    return;
+  }
+
+  const filtered = currentWardrobeTab === "todas"
+    ? items
+    : items.filter(i => i.status === currentWardrobeTab);
+
+  if (!filtered.length) {
+    area.innerHTML = `<p style="color:var(--muted); font-size:13.5px; text-align:center; padding:24px 0;">Nenhuma peça nesta aba no momento.</p>`;
+    return;
+  }
+
+  const labels = {
+    disponivel: ["Pronta hoje", "st-disponivel"],
+    lavagem: ["Na lavagem", "st-lavagem"],
+    rasgada: ["Rasgada", "st-rasgada"]
+  };
+
+  area.innerHTML = `<div class="clothes-grid">` + filtered.map(item => {
+    const [stLabel, stClass] = labels[item.status] || ["Pronta", "st-disponivel"];
+    return `
+      <div class="item-card">
+        ${item.img
+          ? `<img class="item-img" src="${item.img}" alt="${item.name}" />`
+          : `<div class="item-img">👕</div>`}
+        <div class="item-body">
+          <span class="status-badge ${stClass}">${stLabel}</span>
+          <h4 class="item-title">${item.name}</h4>
+          <div class="item-meta">${item.category} • ${item.color}</div>
+          <div class="item-actions">
+            ${item.status !== "disponivel" ? `<button class="btn btn-ghost btn-sm" onclick="updateStatus(${item.id}, 'disponivel')">Liberar</button>` : ""}
+            ${item.status !== "lavagem" ? `<button class="btn btn-ghost btn-sm" onclick="updateStatus(${item.id}, 'lavagem')">Lavar</button>` : ""}
+            ${item.status !== "rasgada" ? `<button class="btn btn-ghost btn-sm" onclick="updateStatus(${item.id}, 'rasgada')">Rasgada</button>` : ""}
+            <button class="btn btn-ghost btn-sm" onclick="deleteItem(${item.id})">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("") + `</div>`;
+}
+
+function createAndSaveAutoCombo() {
+  const combo = buildAutoCombo();
+  if (!combo) {
+    alert("Cadastre pelo menos uma parte de cima e uma parte de baixo prontas para usar.");
+    return;
+  }
+  savedCombos.unshift(combo);
+  persistAll();
+  renderWardrobe();
+}
+
+function saveComboObject(combo) {
+  savedCombos.unshift({ ...combo, id: Date.now() });
+  persistAll();
+  renderWardrobe();
+}
+
+function openManualComboPrompt() {
+  const avail = getAvailableItems();
+  if (avail.length < 2) {
+    alert("Você precisa de pelo menos 2 peças prontas para montar uma combinação.");
+    return;
+  }
+  const list = avail.map((i, idx) => `${idx + 1}. ${i.name} (${i.color})`).join("\n");
+  const pick = prompt(`Digite os números das peças prontas separados por vírgula:\n\n${list}`);
+  if (!pick) return;
+  const chosen = pick.split(",")
+    .map(n => avail[parseInt(n.trim(), 10) - 1])
+    .filter(Boolean);
+  if (chosen.length < 2) return;
+  savedCombos.unshift({
+    id: Date.now(),
+    title: "Combinação manual",
+    pieces: chosen.map(p => `${p.name} (${p.color})`)
+  });
+  persistAll();
+  renderWardrobe();
+}
+
+function removeCombo(id) {
+  savedCombos = savedCombos.filter(c => c.id !== id);
+  persistAll();
+  renderWardrobe();
+}
+
+function generateShoppingIdeas(fromSearch) {
+  const container = document.getElementById("shoppingIdeasList");
+  const customQuery = document.getElementById("customNeedInput").value.trim();
+  const rasgadas = items.filter(i => i.status === "rasgada");
+  const avail = getAvailableItems();
+  const colors = [...new Set(avail.map(i => i.color).filter(Boolean))];
+
+  const ideas = [];
+
+  if (customQuery) {
+    ideas.push({
+      title: `Busca personalizada: ${customQuery}`,
+      reason: colors.length
+        ? `Pensada para combinar com suas peças nas cores ${colors.slice(0, 3).join(", ")}.`
+        : "Peça versátil para ampliar suas combinações diárias.",
+      query: customQuery
+    });
+  }
+
+  rasgadas.forEach(r => {
+    ideas.push({
+      title: `Repor "${r.name}" (${r.category})`,
+      reason: `Essa peça está na aba Rasgadas. Comprar uma nova na cor ${r.color} ou neutra recupera seus looks.`,
+      query: `${r.name} ${r.color}`
+    });
+  });
+
+  const hasTop = avail.some(i => i.category === "Parte de cima");
+  const hasBottom = avail.some(i => i.category === "Parte de baixo");
+  const hasShoe = avail.some(i => i.category === "Calçado");
+
+  if (!hasTop || avail.filter(i => i.category === "Parte de cima").length < 2) {
+    ideas.push({
+      title: "Camiseta básica neutra (Preta ou Branca)",
+      reason: "Multiplica combinações com qualquer bermuda, calça ou tênis que você já tem, inclusive quando outra camisa vai para a lavagem.",
+      query: "camiseta basica masculina algodao leve"
+    });
+  }
+
+  if (!hasBottom || avail.filter(i => i.category === "Parte de baixo").length < 2) {
+    ideas.push({
+      title: "Bermuda ou calça sarja versátil",
+      reason: "Garante opção reserva para os dias em que sua peça principal estiver lavando.",
+      query: "bermuda sarja preta masculina"
+    });
+  }
+
+  if (!hasShoe) {
+    ideas.push({
+      title: "Tênis casual coringa (Branco ou Preto)",
+      reason: "Fecha praticamente qualquer look do seu guarda-roupa sem precisar pensar muito.",
+      query: "tenis casual masculino preto branco"
+    });
+  }
+
+  if (!ideas.length) {
+    ideas.push({
+      title: "Camisa sobreposição leve ou jaqueta corta-vento",
+      reason: `Você já tem uma boa base (${colors.slice(0, 3).join(", ")}). Uma terceira peça muda a cara dos mesmos looks.`,
+      query: "camisa sobreposicao masculina leve"
+    });
+  }
+
+  container.innerHTML = ideas.map(idea => `
+    <div class="shop-card">
+      <h4>${idea.title}</h4>
+      <p>${idea.reason}</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-accent btn-sm" style="text-decoration:none;" target="_blank" rel="noopener"
+           href="<https://www.google.com/search?tbm=shop&q=${encodeURIComponent(idea.query)}>">
+           Pesquisar preços
+        </a>
+        <button class="btn btn-ghost btn-sm" onclick="askJuAboutShop('${idea.title.replace(/'/g, "")}')">Pedir opinião da Ju</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function askJuAboutShop(title) {
+  switchView("ju");
+  askJuQuick(`Ju, vale a pena comprar ${title} para combinar com minhas roupas?`);
+}
+
+function renderJuChat() {
+  const box = document.getElementById("juChatBox");
+  box.innerHTML = juMessages.map(m => `
+    <div class="msg ${m.sender === "user" ? "user" : "ju"}">${m.text}</div>
+  `).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+function askJuQuick(text) {
+  document.getElementById("juInput").value = text;
+  sendJuMessage();
+}
+
+function generateJuReply(userText) {
+  const msg = userText.toLowerCase();
+  const disp = getAvailableItems();
+  const lav = items.filter(i => i.status === "lavagem");
+  const rasg = items.filter(i => i.status === "rasgada");
+
+  const mentioned = items.find(i => i.name && msg.includes(i.name.toLowerCase()));
+
+  if (mentioned) {
+    if (mentioned.status === "rasgada") {
+      return `Olhei aqui no seu guarda-roupa: <strong>${mentioned.name}</strong> está marcada como <strong>rasgada</strong>. Melhor não usar hoje — deixa separada para conserto ou já coloca na aba <strong>Comprar</strong> para repor.`;
+    }
+    if (mentioned.status === "lavagem") {
+      const alt = buildAutoCombo();
+      return `<strong>${mentioned.name}</strong> está <strong>na lavagem</strong> hoje, então tá fora de jogo. ` +
+        (alt ? `Pra substituir agora sem erro, vai de <strong>${alt.pieces.join(" + ")}</strong>.` : `Dá uma olhada nas peças prontas para montar outra opção.`);
+    }
+    return `<strong>${mentioned.name}</strong> (${mentioned.color}) está <strong>pronta para usar</strong>! Combina super bem com peças neutras do seu closet.`;
+  }
+
+  if (msg.includes("rasgad") || msg.includes("defeito")) {
+    return rasg.length
+      ? `Você tem <strong>${rasg.length}</strong> peça(s) rasgada(s): <strong>${rasg.map(r => r.name).join(", ")}</strong>. Eu deixaria elas fora dos looks e já olharia reposição na aba <strong>Comprar</strong>.`
+      : `Boa notícia: nenhuma peça marcada como rasgada no momento! Tudo que tá fora da lavagem tá liberado.`;
+  }
+
+  if (msg.includes("lavag") || msg.includes("lavand") || msg.includes("usar hoje") || msg.includes("vestir")) {
+    const auto = buildAutoCombo();
+    const lavTxt = lav.length ? `Como <strong>${lav.map(l => l.name).join(", ")}</strong> está na lavagem, ` : "";
+    return auto
+      ? `${lavTxt}hoje eu iria de <strong>${auto.pieces.join(" + ")}</strong>. Tá tudo disponível e combina fácil.`
+      : `${lavTxt}cadastra mais uma parte de cima ou de baixo disponível para eu montar teu look completo de hoje!`;
+  }
+
+  if (msg.includes("look") || msg.includes("combin")) {
+    const auto = buildAutoCombo();
+    return auto
+      ? `Montei essa combinação com o que tá livre agora: <strong>${auto.pieces.join(" + ")}</strong>. ${auto.note} Se curtir, salva lá na aba <strong>Combinações</strong>!`
+      : `Ainda faltam peças livres de categorias diferentes para eu cruzar um look automático.`;
+  }
+
+  if (msg.includes("comprar") || msg.includes("loja") || msg.includes("vale a pena")) {
+    const colors = [...new Set(disp.map(i => i.color))];
+    return rasg.length
+      ? `Primeiro eu reporia <strong>${rasg[0].name}</strong> que tá rasgada. Depois, apostaria em peças neutras que conversem com ${colors.slice(0, 3).join(", ") || "suas cores principais"}.`
+      : `Pra multiplicar o que você já tem (${colors.slice(0, 3).join(", ") || "suas peças"}), uma camiseta básica leve ou um calçado neutro rende vários looks novos.`;
+  }
+
+  if (msg.includes("desabaf") || msg.includes("triste") || msg.includes("cansad") || msg.includes("ansios") || msg.includes("estress") || msg.includes("mal")) {
+    return `Tô aqui com você, pode soltar tudo sem pressa. Às vezes a cabeça fica cheia mesmo e falar ajuda a aliviar o peso. O que aconteceu hoje que te deixou assim?`;
+  }
+
+  return `Tô te ouvindo! Se quiser falar de alguma peça específica, montar um look rápido com o que tá limpo, decidir o que comprar ou só desabafar sobre o seu dia, manda aí.`;
+}
+
+function sendJuMessage() {
+  const input = document.getElementById("juInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  juMessages.push({ sender: "user", text });
+  const reply = generateJuReply(text);
+  juMessages.push({ sender: "ju", text: reply });
+
+  input.value = "";
+  persistAll();
+  renderJuChat();
+}
+
+function openAddModal() {
+  document.getElementById("addModal").classList.add("open");
+}
+
+function closeAddModal() {
+  document.getElementById("addModal").classList.remove("open");
+}
+
+function compressImage(file) {
+  return new Promise(resolve => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxW = 420;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function saveNewItem() {
+  const name = document.getElementById("itemName").value.trim();
+  if (!name) {
+    alert("Escreva o nome da peça antes de salvar.");
+    return;
+  }
+  const category = document.getElementById("itemCat").value;
+  const color = document.getElementById("itemColor").value.trim() || "Neutro";
+  const status = document.getElementById("itemStatus").value;
+  const file = document.getElementById("itemPhoto").files[0];
+
+  const img = await compressImage(file);
+
+  items.unshift({
+    id: Date.now(),
+    name,
+    category,
+    color,
+    status,
+    img
+  });
+
+  persistAll();
+  document.getElementById("itemName").value = "";
+  document.getElementById("itemColor").value = "";
+  document.getElementById("itemPhoto").value = "";
+  closeAddModal();
+  switchView("wardrobe");
+}
+
+renderHome();
+```
+
+</script>
+</body>
+</html>
